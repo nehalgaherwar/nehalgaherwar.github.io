@@ -2,757 +2,313 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Nehal | Elite Portfolio</title>
-
-  <!-- GOOGLE FONT -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- ICONS -->
-  <link rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-
-  <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-      font-family:'Poppins',sans-serif;
-    }
-
-    body{
-      background:#050b16;
-      color:white;
-      overflow-x:hidden;
-    }
-
-    body::before{
-      content:'';
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:#ff5e3a25;
-      border-radius:50%;
-      top:-150px;
-      left:-150px;
-      filter:blur(100px);
-      z-index:-1;
-    }
-
-    body::after{
-      content:'';
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:#ff5e3a15;
-      border-radius:50%;
-      bottom:-150px;
-      right:-150px;
-      filter:blur(100px);
-      z-index:-1;
-    }
-
-    /* NAVBAR */
-
-    nav{
-      width:100%;
-      padding:25px 8%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      position:fixed;
-      top:0;
-      z-index:1000;
-      background:rgba(5,11,22,0.7);
-      backdrop-filter:blur(12px);
-      border-bottom:1px solid rgba(255,255,255,0.05);
-    }
-
-    .logo{
-      font-size:28px;
-      font-weight:800;
-      color:#fff;
-    }
-
-    .logo span{
-      color:#ff5e3a;
-    }
-
-    nav ul{
-      display:flex;
-      list-style:none;
-      gap:35px;
-    }
-
-    nav ul li a{
-      color:#d7d7d7;
-      font-size:15px;
-      transition:0.3s;
-      position:relative;
-    }
-
-    nav ul li a:hover{
-      color:#ff5e3a;
-    }
-
-    nav ul li a::after{
-      content:'';
-      position:absolute;
-      width:0%;
-      height:2px;
-      background:#ff5e3a;
-      left:0;
-      bottom:-6px;
-      transition:0.3s;
-    }
-
-    nav ul li a:hover::after{
-      width:100%;
-    }
-
-    /* HERO */
-
-    .hero{
-      min-height:100vh;
-      padding:140px 8%;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:50px;
-      flex-wrap:wrap;
-    }
-
-    .hero-text{
-      flex:1;
-      min-width:320px;
-    }
-
-    .hero-text h3{
-      color:#ff5e3a;
-      font-size:24px;
-      margin-bottom:10px;
-    }
-
-    .hero-text h1{
-      font-size:75px;
-      line-height:1.1;
-      margin-bottom:20px;
-      font-weight:800;
-    }
-
-    .hero-text h1 span{
-      color:#ff5e3a;
-      text-shadow:0 0 20px #ff5e3a80;
-    }
-
-    .typing{
-      font-size:28px;
-      margin-bottom:20px;
-      color:#c8c8c8;
-    }
-
-    .hero-text p{
-      max-width:600px;
-      line-height:1.9;
-      color:#a5a5a5;
-      margin-bottom:35px;
-    }
-
-    .btns{
-      display:flex;
-      gap:20px;
-      flex-wrap:wrap;
-    }
-
-    .btn{
-      padding:15px 32px;
-      border-radius:12px;
-      font-weight:600;
-      transition:0.4s;
-      display:inline-block;
-    }
-
-    .primary{
-      background:linear-gradient(45deg,#ff5e3a,#ff7b54);
-      color:white;
-      box-shadow:0 0 25px #ff5e3a50;
-    }
-
-    .primary:hover{
-      transform:translateY(-5px);
-      box-shadow:0 0 35px #ff5e3a80;
-    }
-
-    .secondary{
-      border:2px solid #ff5e3a;
-      color:#fff;
-    }
-
-    .secondary:hover{
-      background:#ff5e3a;
-      transform:translateY(-5px);
-    }
-
-    /* IMAGE */
-
-    .hero-image{
-      flex:1;
-      display:flex;
-      justify-content:center;
-      position:relative;
-      min-width:320px;
-    }
-
-    .circle{
-      position:absolute;
-      width:420px;
-      height:420px;
-      border-radius:50%;
-      border:20px solid #ff5e3a;
-      opacity:0.4;
-      animation:rotate 10s linear infinite;
-    }
-
-    @keyframes rotate{
-      100%{
-        transform:rotate(360deg);
-      }
-    }
-
-    .hero-image img{
-      width:360px;
-      border-radius:30px;
-      position:relative;
-      z-index:2;
-      animation:float 4s ease-in-out infinite;
-      filter:drop-shadow(0 0 30px rgba(255,94,58,0.4));
-    }
-
-    @keyframes float{
-      0%,100%{
-        transform:translateY(0);
-      }
-      50%{
-        transform:translateY(-18px);
-      }
-    }
-
-    /* SECTION */
-
-    section{
-      padding:100px 8%;
-    }
-
-    .section-title{
-      text-align:center;
-      font-size:55px;
-      margin-bottom:60px;
-      font-weight:800;
-    }
-
-    .section-title span{
-      color:#ff5e3a;
-    }
-
-    /* ABOUT */
-
-    .about{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-      gap:35px;
-    }
-
-    .card{
-      background:rgba(255,255,255,0.03);
-      border:1px solid rgba(255,255,255,0.05);
-      padding:35px;
-      border-radius:25px;
-      transition:0.4s;
-      backdrop-filter:blur(10px);
-    }
-
-    .card:hover{
-      transform:translateY(-10px);
-      border-color:#ff5e3a;
-      box-shadow:0 0 35px rgba(255,94,58,0.15);
-    }
-
-    .card i{
-      font-size:40px;
-      color:#ff5e3a;
-      margin-bottom:20px;
-    }
-
-    .card h3{
-      margin-bottom:15px;
-      font-size:24px;
-    }
-
-    .card p{
-      color:#bdbdbd;
-      line-height:1.8;
-    }
-
-    /* SKILLS */
-
-    .skills{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:30px;
-    }
-
-    .skill-box{
-      background:rgba(255,255,255,0.03);
-      padding:30px;
-      border-radius:20px;
-      border:1px solid rgba(255,255,255,0.05);
-    }
-
-    .skill-box h3{
-      margin-bottom:20px;
-    }
-
-    .bar{
-      width:100%;
-      height:12px;
-      background:#101c30;
-      border-radius:20px;
-      overflow:hidden;
-    }
-
-    .fill{
-      height:100%;
-      border-radius:20px;
-      background:linear-gradient(90deg,#ff5e3a,#ff7b54);
-      animation:load 2s ease;
-    }
-
-    @keyframes load{
-      from{
-        width:0;
-      }
-    }
-
-    /* PROJECTS */
-
-    .projects{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-      gap:35px;
-    }
-
-    .project{
-      overflow:hidden;
-      border-radius:25px;
-      background:#0d1627;
-      transition:0.4s;
-      border:1px solid rgba(255,255,255,0.05);
-    }
-
-    .project:hover{
-      transform:translateY(-10px);
-      box-shadow:0 0 40px rgba(255,94,58,0.15);
-    }
-
-    .project img{
-      width:100%;
-      height:220px;
-      object-fit:cover;
-    }
-
-    .project-content{
-      padding:30px;
-    }
-
-    .project-content h3{
-      margin-bottom:15px;
-      color:#ff5e3a;
-    }
-
-    .project-content p{
-      color:#bdbdbd;
-      line-height:1.8;
-      margin-bottom:20px;
-    }
-
-    .project-content a{
-      color:#ff5e3a;
-      font-weight:600;
-    }
-
-    /* CONTACT */
-
-    .contact{
-      text-align:center;
-    }
-
-    .contact p{
-      color:#bdbdbd;
-      margin-bottom:20px;
-      font-size:18px;
-    }
-
-    .socials{
-      display:flex;
-      justify-content:center;
-      gap:20px;
-      flex-wrap:wrap;
-      margin-top:40px;
-    }
-
-    .socials a{
-      width:60px;
-      height:60px;
-      border-radius:50%;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:#0d1627;
-      font-size:22px;
-      transition:0.4s;
-    }
-
-    .socials a:hover{
-      background:#ff5e3a;
-      transform:translateY(-8px) scale(1.1);
-      box-shadow:0 0 25px rgba(255,94,58,0.5);
-    }
-
-    footer{
-      padding:35px;
-      text-align:center;
-      border-top:1px solid rgba(255,255,255,0.05);
-      color:#8f8f8f;
-      margin-top:50px;
-    }
-
-    /* MOBILE */
-
-    @media(max-width:768px){
-
-      nav{
-        padding:20px 6%;
-      }
-
-      nav ul{
-        display:none;
-      }
-
-      .hero{
-        text-align:center;
-        padding-top:160px;
-      }
-
-      .hero-text h1{
-        font-size:48px;
-      }
-
-      .typing{
-        font-size:22px;
-      }
-
-      .btns{
-        justify-content:center;
-      }
-
-      .hero-image img{
-        width:280px;
-      }
-
-      .circle{
-        width:320px;
-        height:320px;
-      }
-
-      .section-title{
-        font-size:40px;
-      }
-
-    }
-
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nehal Gaherwar | Portfolio</title>
+  <meta name="description" content="Nehal Gaherwar - Aspiring Software Developer | AI, Data Science & Cybersecurity Enthusiast" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
-
 <body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
 
-  <!-- NAVBAR -->
-
-  <nav>
-
-    <div class="logo">
-      Nehal<span>.</span>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">NEHAL<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
     </div>
-
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
   </nav>
 
-  <!-- HERO -->
-
-  <section class="hero" id="home">
-
-    <div class="hero-text">
-
-      <h3>Hello 👋</h3>
-
-      <h1>
-        I'm <span>Nehal</span><br>
-        Software Developer
-      </h1>
-
-      <div class="typing">
-        Web Developer • UI Designer • Tech Creator
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <p class="greeting">Hello, I'm</p>
+        <h1 class="name">Nehal Gaherwar</h1>
+        <h2 class="typing-text">
+          <span id="typing"></span><span class="cursor">|</span>
+        </h2>
+        <p class="hero-desc">
+          Aspiring Software Developer • B.Tech IT @ RTMSSU<br>
+          Building intelligent solutions with AI, Data & Code
+        </p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+        <div class="social-links">
+          <a href="https://github.com/nehalgaherwar" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/nehal-gaherwar-854073378/" target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:nehalgaherwar23@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
       </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="mouse"></div>
+    </div>
+  </section>
 
-      <p>
-        Passionate B.Tech IT student creating modern,
-        premium and responsive websites with stunning UI,
-        smooth animations and real-world projects.
-      </p>
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a passionate <strong>B.Tech Information Technology</strong> student at 
+            <strong>Ratan Tata Maharashtra State Skill University (RTMSSU), Nagpur</strong>.
+          </p>
+          <p>
+            I love building intelligent systems, solving real-world problems, and continuously 
+            leveling up in AI, Data Science, Cybersecurity and modern web technologies.
+          </p>
+          <p class="quote">"Knowledge cancels fear. Every line of code is another step towards innovation."</p>
+          
+          <div class="about-highlights">
+            <div class="highlight-card">
+              <i class="fas fa-code"></i>
+              <h4>Software Dev</h4>
+            </div>
+            <div class="highlight-card">
+              <i class="fas fa-brain"></i>
+              <h4>AI & ML</h4>
+            </div>
+            <div class="highlight-card">
+              <i class="fas fa-shield-alt"></i>
+              <h4>Cybersecurity</h4>
+            </div>
+            <div class="highlight-card">
+              <i class="fas fa-chart-line"></i>
+              <h4>Data Science</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="btns">
+  <!-- Skills Section -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <h2 class="section-title reveal">Tech Stack</h2>
+      
+      <div class="skills-grid">
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-laptop-code"></i> Languages</h3>
+          <div class="skill-tags">
+            <span>Java</span>
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>C++</span>
+          </div>
+        </div>
 
-        <a href="#projects" class="btn primary">
-          View Projects
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
+          <div class="skill-tags">
+            <span>Git & GitHub</span>
+            <span>VS Code</span>
+            <span>Linux</span>
+            <span>Docker</span>
+            <span>Postman</span>
+            <span>GitHub Actions</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-robot"></i> AI / Data Science</h3>
+          <div class="skill-tags">
+            <span>Machine Learning</span>
+            <span>OpenCV</span>
+            <span>TensorFlow</span>
+            <span>Scikit-learn</span>
+            <span>Data Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-category reveal">
+          <h3><i class="fas fa-lock"></i> Currently Exploring</h3>
+          <div class="skill-tags">
+            <span>Cybersecurity</span>
+            <span>Ethical Hacking</span>
+            <span>Cloud</span>
+            <span>Open Source</span>
+            <span>System Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Featured Projects</h2>
+      
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <div class="project-card reveal">
+          <div class="project-content">
+            <div class="project-top">
+              <i class="fas fa-shield-alt project-icon"></i>
+              <div class="project-links">
+                <a href="https://github.com/nehalgaherwar/Smart-Border-Surveillance-AI-Command-Center" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3>Smart Border Surveillance AI</h3>
+            <p>AI-powered video analytics platform that upgrades existing CCTV into intelligent surveillance using YOLO & OpenCV.</p>
+            <div class="project-tech">
+              <span>Computer Vision</span>
+              <span>YOLO</span>
+              <span>OpenCV</span>
+              <span>Python</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal">
+          <div class="project-content">
+            <div class="project-top">
+              <i class="fas fa-house-damage project-icon"></i>
+              <div class="project-links">
+                <a href="https://github.com/nehalgaherwar" target="_blank"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3>EduSafe / Disaster Management</h3>
+            <p>SIH 2025 inspired project focused on disaster management and student safety solutions with modern UI.</p>
+            <div class="project-tech">
+              <span>HTML/CSS/JS</span>
+              <span>UI/UX</span>
+              <span>Responsive</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal">
+          <div class="project-content">
+            <div class="project-top">
+              <i class="fas fa-chart-bar project-icon"></i>
+              <div class="project-links">
+                <a href="https://github.com/nehalgaherwar" target="_blank"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3>Analytics Dashboard</h3>
+            <p>Interactive dashboard with charts, reports and data visualization for real-time insights.</p>
+            <div class="project-tech">
+              <span>JavaScript</span>
+              <span>Charts</span>
+              <span>Data Viz</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card reveal">
+          <div class="project-content">
+            <div class="project-top">
+              <i class="fas fa-globe project-icon"></i>
+              <div class="project-links">
+                <a href="https://nehalgaherwar.github.io/" target="_blank"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <h3>Personal Portfolio</h3>
+            <p>Premium animated portfolio website with dark modern UI, smooth animations and fully responsive design.</p>
+            <div class="project-tech">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Animations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section class="section achievements-section">
+    <div class="container">
+      <h2 class="section-title reveal">Achievements</h2>
+      <div class="achievements-grid">
+        <div class="achievement-card reveal">
+          <i class="fas fa-users"></i>
+          <h4>GDG on Campus</h4>
+          <p>Organizer</p>
+        </div>
+        <div class="achievement-card reveal">
+          <i class="fab fa-microsoft"></i>
+          <h4>Microsoft Certified</h4>
+          <p>Fabric Data Engineer Associate</p>
+        </div>
+        <div class="achievement-card reveal">
+          <i class="fas fa-trophy"></i>
+          <h4>Hackathons</h4>
+          <p>Active Participant & Builder</p>
+        </div>
+        <div class="achievement-card reveal">
+          <i class="fas fa-code-branch"></i>
+          <h4>Open Source</h4>
+          <p>GSoC Aspirant</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <h2 class="section-title reveal">Let's Connect</h2>
+      <p class="contact-subtitle reveal">I'm open to internships, collaborations, hackathons & interesting projects.</p>
+      
+      <div class="contact-cards">
+        <a href="mailto:nehalgaherwar23@gmail.com" class="contact-card reveal">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+          <p>nehalgaherwar23@gmail.com</p>
         </a>
-
-        <a href="resume.pdf" class="btn secondary" download>
-          Download CV
+        <a href="https://www.linkedin.com/in/nehal-gaherwar-854073378/" target="_blank" class="contact-card reveal">
+          <i class="fab fa-linkedin"></i>
+          <h4>LinkedIn</h4>
+          <p>Connect with me</p>
         </a>
-
+        <a href="https://github.com/nehalgaherwar" target="_blank" class="contact-card reveal">
+          <i class="fab fa-github"></i>
+          <h4>GitHub</h4>
+          <p>@nehalgaherwar</p>
+        </a>
       </div>
 
+      <p class="location reveal"><i class="fas fa-map-marker-alt"></i> Nagpur, Maharashtra, India</p>
     </div>
-
-    <div class="hero-image">
-
-      <div class="circle"></div>
-
-      <!-- YOUR IMAGE -->
-      <img src="profile-pic.png" alt="Nehal">
-
-    </div>
-
   </section>
 
-  <!-- ABOUT -->
-
-  <section id="about">
-
-    <h2 class="section-title">
-      About <span>Me</span>
-    </h2>
-
-    <div class="about">
-
-      <div class="card">
-
-        <i class="fa-solid fa-code"></i>
-
-        <h3>Web Development</h3>
-
-        <p>
-          Building responsive, modern and animated
-          websites using HTML, CSS, JavaScript and
-          latest frontend technologies.
-        </p>
-
-      </div>
-
-      <div class="card">
-
-        <i class="fa-solid fa-laptop-code"></i>
-
-        <h3>Projects</h3>
-
-        <p>
-          Developed portfolio websites, dashboards,
-          and SIH 2025 disaster management project
-          with attractive UI and smooth UX.
-        </p>
-
-      </div>
-
-      <div class="card">
-
-        <i class="fa-solid fa-chart-line"></i>
-
-        <h3>Data & Analytics</h3>
-
-        <p>
-          Interested in data visualization,
-          dashboards and analytics with real-time
-          insights and interactive charts.
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- SKILLS -->
-
-  <section id="skills">
-
-    <h2 class="section-title">
-      My <span>Skills</span>
-    </h2>
-
-    <div class="skills">
-
-      <div class="skill-box">
-        <h3>HTML & CSS</h3>
-
-        <div class="bar">
-          <div class="fill" style="width:95%"></div>
-        </div>
-      </div>
-
-      <div class="skill-box">
-        <h3>JavaScript</h3>
-
-        <div class="bar">
-          <div class="fill" style="width:80%"></div>
-        </div>
-      </div>
-
-      <div class="skill-box">
-        <h3>Java</h3>
-
-        <div class="bar">
-          <div class="fill" style="width:75%"></div>
-        </div>
-      </div>
-
-      <div class="skill-box">
-        <h3>UI / UX Design</h3>
-
-        <div class="bar">
-          <div class="fill" style="width:85%"></div>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- PROJECTS -->
-
-  <section id="projects">
-
-    <h2 class="section-title">
-      My <span>Projects</span>
-    </h2>
-
-    <div class="projects">
-
-      <div class="project">
-
-        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="">
-
-        <div class="project-content">
-
-          <h3>Portfolio Website</h3>
-
-          <p>
-            Premium animated portfolio website with
-            dark modern UI and responsive design.
-          </p>
-
-          <a href="#">View Project →</a>
-
-        </div>
-
-      </div>
-
-      <div class="project">
-
-        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop" alt="">
-
-        <div class="project-content">
-
-          <h3>EduSafe Platform</h3>
-
-          <p>
-            SIH 2025 project focused on disaster
-            management and student safety solutions.
-          </p>
-
-          <a href="#">View Project →</a>
-
-        </div>
-
-      </div>
-
-      <div class="project">
-
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="">
-
-        <div class="project-content">
-
-          <h3>Analytics Dashboard</h3>
-
-          <p>
-            Interactive dashboard with charts,
-            reports and data visualization.
-          </p>
-
-          <a href="#">View Project →</a>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- CONTACT -->
-
-  <section class="contact" id="contact">
-
-    <h2 class="section-title">
-      Contact <span>Me</span>
-    </h2>
-
-    <p>📍 Nagpur, Maharashtra, India</p>
-
-    <p>📧 nehalgaherwar23@gmail.com</p>
-
-    <div class="socials">
-
-      <a href="https://github.com/nehalgaherwar" target="_blank">
-        <i class="fa-brands fa-github"></i>
-      </a>
-
-      <a href="https://linkedin.com/in/nehal-gaherwar-854073378" target="_blank">
-        <i class="fa-brands fa-linkedin-in"></i>
-      </a>
-
-      <a href="#">
-        <i class="fa-brands fa-instagram"></i>
-      </a>
-
-      <a href="#">
-        <i class="fa-brands fa-x-twitter"></i>
-      </a>
-
-    </div>
-
-  </section>
-
+  <!-- Footer -->
   <footer>
-    © 2026 Nehal Gaherwar • Designed With ❤️
+    <div class="container">
+      <p>© 2026 Nehal Gaherwar. Built with 💙 & lots of coffee.</p>
+      <p class="footer-quote">Keep Learning • Keep Building • Keep Innovating</p>
+    </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
